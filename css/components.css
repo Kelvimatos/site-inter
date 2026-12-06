@@ -1,0 +1,1445 @@
+/* ==========================================================================
+   KELVI — Premium 3D Cards ("KELVI"), 3D Smartphone, App UI, Charts & Kora Chat
+   ========================================================================== */
+
+/* ==========================================================================
+   1. REALISTIC 3D KELVI CREDIT/DEBIT CARDS (Front + Back with "KELVI")
+   ========================================================================== */
+
+.kcard-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.78s var(--ease-kelvi);
+}
+
+.kcard-wrap.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* Physical Metallic Card Edge Extrusion (for Flagship 3D Flying Card) */
+.kcard-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: 5.5% / 8.7%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.kcard-edge > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #FFA966 0%, #FF7200 48%, #B84700 100%);
+  transform: translateZ(calc((var(--ek) - 3.5) * 0.75px));
+}
+
+.kcard {
+  position: absolute;
+  inset: 0;
+  border-radius: 5.5% / 8.7%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: flat;
+  user-select: none;
+}
+
+.kcard__clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow:
+    0 30px 54px -24px rgba(15, 19, 28, 0.48),
+    0 8px 18px -8px rgba(15, 19, 28, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.26);
+}
+
+.kcard--front {
+  transform: translateZ(2.8px);
+}
+
+.kcard--back {
+  transform: rotateY(180deg) translateZ(2.8px);
+}
+
+/* Card Material Finishes — Inter Gold, Platinum, Prime, Win */
+.kcard--gold {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 198, 128, 0.34), transparent 46%),
+    radial-gradient(circle at 86% 88%, rgba(196, 74, 0, 0.45), transparent 52%),
+    linear-gradient(132deg, #FF8A22 0%, #FF7200 46%, #E85E00 100%);
+  color: #FFFFFF;
+}
+
+.kcard--platinum {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.055) 0px,
+      rgba(255, 255, 255, 0.055) 1px,
+      rgba(0, 0, 0, 0.025) 1px,
+      rgba(0, 0, 0, 0.025) 3px
+    ),
+    linear-gradient(138deg, #E2E5EB 0%, #B8BDC7 34%, #8E94A0 66%, #CED3DC 100%);
+  color: #FFFFFF;
+}
+
+.kcard--prime {
+  background:
+    repeating-linear-gradient(
+      126deg,
+      rgba(255, 255, 255, 0.036) 0px,
+      rgba(255, 255, 255, 0.036) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    radial-gradient(circle at 82% 20%, rgba(255, 114, 0, 0.1), transparent 46%),
+    linear-gradient(142deg, #212124 0%, #131315 52%, #09090B 100%);
+  color: #FFFFFF;
+}
+
+.kcard--win {
+  background:
+    repeating-linear-gradient(
+      -42deg,
+      rgba(255, 255, 255, 0.048) 0px,
+      rgba(255, 255, 255, 0.048) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    radial-gradient(circle at 22% 18%, rgba(56, 84, 138, 0.24), transparent 46%),
+    linear-gradient(138deg, #172136 0%, #0D1424 52%, #060912 100%);
+  color: #FFFFFF;
+}
+
+/* Micro-anodized noise overlay */
+.kcard__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  pointer-events: none;
+}
+
+/* Dynamic Specular Light Sweep */
+.kcard__sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 26%,
+    rgba(255, 255, 255, 0.46) 46%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 64%
+  ) no-repeat;
+  background-size: 270% 100%;
+  background-position: calc(var(--l, 0.25) * 100%) 0;
+  mix-blend-mode: soft-light;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Card Front Composition */
+.kcard__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 7.4cqw 7.8cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kcard__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.kcard__brand {
+  display: inline-flex;
+  align-items: center;
+  color: #FFFFFF;
+}
+
+.kcard__brand svg {
+  width: 28cqw;
+  height: 7.6cqw;
+}
+
+.kcard__tier-tag {
+  font: 500 3.6cqw/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  opacity: 0.84;
+  margin-top: 1.4cqw;
+}
+
+.kcard__mid {
+  display: flex;
+  align-items: center;
+  gap: 3.4cqw;
+  margin-top: -1cqw;
+}
+
+.kcard__chip {
+  width: 13.8cqw;
+  height: 10.6cqw;
+  border-radius: 2.1cqw;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.34),
+    inset 0 0 0 0.35cqw rgba(255, 255, 255, 0.35);
+}
+
+.kcard__chip svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kcard__nfc {
+  width: 5.4cqw;
+  height: 5.4cqw;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.kcard__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.kcard__holder-front {
+  font: 600 3.2cqw/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.kcard__network {
+  display: flex;
+  align-items: center;
+}
+
+.kcard__network svg {
+  width: 15.5cqw;
+  height: 9.8cqw;
+}
+
+/* Card Back Composition (Prominent "KELVI" replacing "Rodrigo") */
+.kcard__back-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding-top: 6.4cqw;
+  display: flex;
+  flex-direction: column;
+}
+
+.kcard__magstripe {
+  width: 100%;
+  height: 11.4cqw;
+  background: linear-gradient(180deg, #1A1D24 0%, #0D0F14 55%, #1E222B 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.kcard__sig-row {
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+  margin: 4.8cqw 5cqw 0;
+}
+
+.kcard__sig-strip {
+  flex: 1;
+  height: 8.6cqw;
+  border-radius: 1.6cqw;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(226, 232, 240, 0.96) 0px,
+      rgba(226, 232, 240, 0.96) 4px,
+      rgba(241, 245, 249, 0.96) 4px,
+      rgba(241, 245, 249, 0.96) 8px
+    );
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 3cqw;
+  color: #1E293B;
+  font: 700 3.1cqw/1 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.kcard__back-body {
+  margin-top: auto;
+  padding: 0 5.5cqw 5.6cqw;
+  display: grid;
+  gap: 1.5cqw;
+}
+
+.kcard__back-logo {
+  display: inline-flex;
+  margin-bottom: 1.2cqw;
+  color: #FFFFFF;
+}
+
+.kcard__back-logo svg {
+  width: 23cqw;
+  height: 6.2cqw;
+}
+
+.kcard__holder-back {
+  font: 700 4.6cqw/1.05 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.kcard__number {
+  font: 700 5cqw/1.1 var(--font-mono);
+  letter-spacing: 0.09em;
+  color: rgba(255, 255, 255, 0.95);
+  font-variant-numeric: tabular-nums;
+}
+
+.kcard__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 3.2cqw/1 var(--font-mono);
+  color: rgba(255, 255, 255, 0.86);
+  letter-spacing: 0.06em;
+}
+
+/* Trailing Translucent Sapphire-Glass Blades behind Hero 3D Card */
+.flight-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1.586;
+  border-radius: 5.5% / 8.7%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 0 12px 28px -18px rgba(255, 114, 0, 0.38);
+}
+
+.flight-hero-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  aspect-ratio: 1.586;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flight-hero-card .kcard__clip {
+  box-shadow:
+    0 34px 66px -20px rgba(42, 14, 0, 0.56),
+    0 10px 24px -10px rgba(13, 13, 15, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   2. 3D TITANIUM-COBALT SMARTPHONE CHASSIS & SCREEN
+   ========================================================================== */
+
+.phone {
+  position: relative;
+  z-index: 2;
+  width: clamp(232px, 20vw, 318px);
+  aspect-ratio: 9 / 19.3;
+  border-radius: 15% / 7%;
+  transform-style: preserve-3d;
+  box-shadow: var(--shadow-phone);
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(150deg, #FFC08A 0%, #F07A2E 24%, #C9520F 50%, #F59A55 74%, #B9470B 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+    inset 0 0 0 2px rgba(22, 22, 22, 0.2);
+}
+
+/* Dynamic Island */
+.phone::before {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 2.6%;
+  width: 28%;
+  height: 3.7%;
+  transform: translateX(-50%) translateZ(2px);
+  border-radius: 99px;
+  background: #06070A;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  opacity: var(--island, 1);
+}
+
+.phone__screen {
+  position: absolute;
+  inset: 3% 3% 3% 3%;
+  top: 1.4%;
+  bottom: 1.4%;
+  z-index: 1;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 13% / 6%;
+  background: var(--surface-white);
+  color: var(--ink-primary);
+  font-size: 3.8cqw;
+  line-height: 1.3;
+  box-shadow: 0 0 0 3px #0B0D12;
+  transform: translateZ(1px);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Extruded 3D Metallic Body Thickness + Rear Titanium Shell */
+.phone__body {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.phone__body > i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: translateZ(calc(var(--k) * -1.1px));
+  background: linear-gradient(150deg, #F59A5C 0%, #DE6E2C 40%, #B4521C 76%, #D06428 100%);
+}
+
+.phone__body > i:last-of-type {
+  background: linear-gradient(150deg, #E8853C 0%, #B9470B 56%, #7E2E04 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 210, 170, 0.38);
+}
+
+.phone__back {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(-16px) rotateY(180deg);
+  background: url("../assets/img/phone-back.webp") center / cover no-repeat, linear-gradient(150deg, #F07A2E, #B9470B);
+  display: grid;
+  place-items: center;
+}
+
+.phone__back-mark {
+  margin-top: 26%;
+  width: 30%;
+  height: auto;
+  aspect-ratio: 196 / 50;
+  color: rgba(120, 42, 4, 0.26);
+}
+
+.phone.is-receiving .phone__screen {
+  animation: phone-receive 1.05s var(--ease-kelvi);
+}
+
+@keyframes phone-receive {
+  0% { box-shadow: 0 0 0 3px #0B0D12, inset 0 0 0 0 rgba(255, 114, 0, 0); }
+  32% { box-shadow: 0 0 0 3px #0B0D12, inset 0 0 0 6px rgba(255, 114, 0, 0.56); }
+  100% { box-shadow: 0 0 0 3px #0B0D12, inset 0 0 0 0 rgba(255, 114, 0, 0); }
+}
+
+.phone--kora {
+  width: clamp(248px, 20.5vw, 326px);
+  transform: rotateY(calc(24deg - var(--turn, 0) * 12deg)) rotate(1.8deg);
+  box-shadow: var(--shadow-phone-dark);
+}
+
+/* Bridge Phone Overlay */
+.bridge-phone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.bridge-face {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.bridge-phone[data-face="app"] .bridge-face--app,
+.bridge-phone[data-face="kora"] .bridge-face--kora,
+.bridge-phone[data-face="koradone"] .bridge-face--koradone,
+.bridge-phone[data-face="final"] .bridge-face--final {
+  opacity: 1;
+}
+
+.bridge-face--final {
+  background: radial-gradient(circle at 50% 24%, #FF8420 0%, #FF7200 54%, #E65D00 100%);
+}
+
+.bridge-phone[data-face="final"] .app-status {
+  opacity: 0;
+}
+
+.bridge-phone.is-cutout .phone__screen {
+  background: transparent;
+}
+
+.bridge-phone.is-cutout .phone__screen > *,
+.bridge-phone.is-cutout .phone__body {
+  visibility: hidden;
+}
+
+.bridge-phone.is-cutout::after {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 214.44' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M15 0H85A15 15 0 0 1 100 15V199.44A15 15 0 0 1 85 214.44H15A15 15 0 0 1 0 199.44V15A15 15 0 0 1 15 0ZM15.4 3H84.6A12.4 12.4 0 0 1 97 15.4V199.04A12.4 12.4 0 0 1 84.6 211.44H15.4A12.4 12.4 0 0 1 3 199.04V15.4A12.4 12.4 0 0 1 15.4 3Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 214.44' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M15 0H85A15 15 0 0 1 100 15V199.44A15 15 0 0 1 85 214.44H15A15 15 0 0 1 0 199.44V15A15 15 0 0 1 15 0ZM15.4 3H84.6A12.4 12.4 0 0 1 97 15.4V199.04A12.4 12.4 0 0 1 84.6 211.44H15.4A12.4 12.4 0 0 1 3 199.04V15.4A12.4 12.4 0 0 1 15.4 3Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+/* ==========================================================================
+   3. IN-PHONE SUPER APP UI SCREENS + DISCRETE ANIMATED SVG CHARTS
+   ========================================================================== */
+
+.app-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5.6cqw 9cqw 0;
+  font-size: 3.5cqw;
+  font-weight: 700;
+}
+
+.app-status__bars {
+  width: 14cqw;
+  height: 3cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(90deg, var(--ink-primary) 72%, transparent 72%);
+  opacity: 0.82;
+}
+
+.app-screen {
+  position: absolute;
+  inset: 14.8cqw 0 15cqw;
+  padding: 0 5.8cqw;
+  opacity: 0;
+  transform: translateX(6cqw);
+  transition: opacity 0.44s var(--ease-kelvi), transform 0.56s var(--ease-kelvi);
+  pointer-events: none;
+}
+
+.app-screen.is-active {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.app-screen.is-past {
+  transform: translateX(-6cqw);
+}
+
+.app-screen svg:not(.mini-spark):not(.fx-chart) {
+  width: 5.2cqw;
+  height: 5.2cqw;
+}
+
+.app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4.4cqw;
+  color: var(--kelvi-accent);
+}
+
+.app-head b {
+  color: var(--ink-primary);
+  font-size: 4.3cqw;
+}
+
+.app-search {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  padding: 2.8cqw 3.4cqw;
+  border-radius: 3cqw;
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-size: 3.1cqw;
+}
+
+.app-search svg {
+  width: 4cqw;
+  height: 4cqw;
+}
+
+.app-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2cqw;
+  margin: 5cqw 0 4.4cqw;
+  text-align: center;
+  font-size: 2.8cqw;
+  font-weight: 600;
+}
+
+.app-shortcuts i,
+.app-cats i {
+  display: grid;
+  place-items: center;
+  width: 11.4cqw;
+  height: 11.4cqw;
+  margin: 0 auto 1.5cqw;
+  border-radius: 3.8cqw;
+  background: var(--kelvi-accent-soft);
+  color: var(--kelvi-accent);
+}
+
+.app-metric-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 2.8cqw 3.4cqw;
+  border: 1px solid var(--border-subtle);
+  border-radius: 3.8cqw;
+  background: #FAFBFD;
+}
+
+.app-metric-card__left {
+  display: flex;
+  align-items: center;
+  gap: 2.2cqw;
+  min-width: 0;
+}
+
+.app-metric-card__icon {
+  color: var(--kelvi-accent);
+  display: flex;
+  flex: none;
+}
+
+.app-metric-card small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 2.55cqw;
+  line-height: 1.15;
+}
+
+.app-metric-card b {
+  display: block;
+  margin-top: 0.5cqw;
+  font-size: 3.4cqw;
+  line-height: 1.15;
+  color: var(--semantic-positive);
+  white-space: nowrap;
+}
+
+/* Discrete Animated Sparkline Chart (Screen 1) */
+.app-screen .mini-spark {
+  width: 24cqw;
+  height: 10cqw;
+  flex: none;
+  overflow: visible;
+}
+
+.mini-spark__line {
+  fill: none;
+  stroke: var(--kelvi-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  transition: stroke-dashoffset 1.15s var(--ease-kelvi) 0.15s;
+}
+
+.mini-spark__area {
+  fill: url(#sparkGrad);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.4s;
+}
+
+.mini-spark__dot {
+  fill: var(--kelvi-accent);
+  opacity: 0;
+  transition: opacity 0.4s ease 0.9s;
+}
+
+.app-screen.is-active .mini-spark__line {
+  stroke-dashoffset: 0;
+}
+
+.app-screen.is-active .mini-spark__area,
+.app-screen.is-active .mini-spark__dot {
+  opacity: 1;
+}
+
+.app-section-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 4.8cqw 0 2.2cqw;
+  font-size: 3.2cqw;
+  font-weight: 700;
+}
+
+.app-section-label em {
+  color: var(--kelvi-accent);
+  font-weight: 700;
+  font-size: 2.9cqw;
+}
+
+.app-tx {
+  display: flex;
+  align-items: center;
+  gap: 2.8cqw;
+  padding: 2.2cqw 0;
+  border-bottom: 1px solid #EEF1F7;
+}
+
+.app-tx i {
+  display: grid;
+  place-items: center;
+  width: 8.6cqw;
+  height: 8.6cqw;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--ink-primary);
+  flex: none;
+}
+
+.app-tx i svg {
+  width: 4.2cqw;
+  height: 4.2cqw;
+}
+
+.app-tx div {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-tx b {
+  display: block;
+  font-size: 3.1cqw;
+}
+
+.app-tx small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 2.7cqw;
+}
+
+.app-tx strong {
+  font-size: 3cqw;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.is-positive {
+  color: var(--semantic-positive) !important;
+}
+
+/* Screen 2: Conta Global (USD + Animated Live FX Chart) */
+.global-balance {
+  padding: 4.4cqw 4.8cqw;
+  border-radius: 4.8cqw;
+  background: linear-gradient(135deg, #131B2E 0%, #090D18 100%);
+  color: var(--ink-inverse);
+}
+
+.global-balance__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.global-balance small {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 2.9cqw;
+}
+
+.global-balance__badge {
+  padding: 1.1cqw 2.4cqw;
+  border-radius: 99px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34D399;
+  font: 700 2.5cqw/1 var(--font-mono);
+}
+
+.global-balance b {
+  display: block;
+  margin-top: 1.6cqw;
+  font-size: 7cqw;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-screen .fx-chart {
+  display: block;
+  width: 100%;
+  height: 11.5cqw;
+  margin-top: 2cqw;
+  overflow: visible;
+}
+
+.fx-chart__path {
+  fill: none;
+  stroke: #FF8A2A;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  transition: stroke-dashoffset 1.25s var(--ease-kelvi) 0.15s;
+}
+
+.fx-chart__fill {
+  fill: url(#fxGrad);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.45s;
+}
+
+.app-screen.is-active .fx-chart__path {
+  stroke-dashoffset: 0;
+}
+
+.app-screen.is-active .fx-chart__fill {
+  opacity: 1;
+}
+
+.flag-us {
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border-radius: 50%;
+  flex: none;
+  background:
+    linear-gradient(#3C3B6E 0, #3C3B6E 0) 0 0 / 50% 54% no-repeat,
+    repeating-linear-gradient(#B22234 0, #B22234 7.7%, #FFFFFF 7.7%, #FFFFFF 15.4%);
+}
+
+.app-pill-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2cqw;
+  margin: 3.6cqw 0;
+}
+
+.app-pill-actions span {
+  padding: 2.4cqw 0;
+  border-radius: 99px;
+  background: var(--kelvi-accent-soft);
+  color: var(--kelvi-accent);
+  text-align: center;
+  font-weight: 700;
+  font-size: 2.9cqw;
+}
+
+.mini-global-card {
+  position: relative;
+  display: grid;
+  gap: 0.6cqw;
+  padding: 3.6cqw 4.6cqw;
+  border-radius: 3.8cqw;
+  background: linear-gradient(125deg, #1D2A4A 0%, #0D1424 100%);
+  color: var(--ink-inverse);
+  font-size: 2.6cqw;
+}
+
+.mini-global-card b {
+  font-size: 3.5cqw;
+}
+
+.mini-global-card svg {
+  position: absolute;
+  right: 4.4cqw;
+  top: 4cqw;
+  width: 15cqw;
+  height: 4.2cqw;
+  color: var(--ink-inverse);
+}
+
+/* Screen 3: Inter Shop & Cashback + Animated Bar Chart */
+.cashback-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 4cqw 0 0;
+  padding: 4cqw 4.6cqw;
+  border-radius: 4.6cqw;
+  background: linear-gradient(130deg, #FF851A 0%, #FF7200 58%, #E65D00 100%);
+  color: var(--ink-inverse);
+}
+
+.cashback-banner small {
+  grid-column: 1;
+  font-size: 2.9cqw;
+  opacity: 0.86;
+}
+
+.cashback-banner b {
+  grid-column: 1;
+  font-size: 6.2cqw;
+  letter-spacing: -0.03em;
+}
+
+.cashback-banner__cta {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  padding: 2cqw 3.8cqw;
+  border-radius: 99px;
+  background: var(--surface-white);
+  color: var(--kelvi-accent);
+  font-weight: 700;
+  font-size: 2.9cqw;
+}
+
+/* Discrete Monthly Cashback Mini Bar Chart (Screen 3) */
+.cashback-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  align-items: end;
+  gap: 2.2cqw;
+  height: 12cqw;
+  margin-top: 3.4cqw;
+  padding: 2.4cqw 3.2cqw 1.8cqw;
+  border-radius: 3.6cqw;
+  background: var(--surface-soft);
+}
+
+.cashback-bars__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.2cqw;
+  height: 100%;
+}
+
+.cashback-bars__bar {
+  width: 100%;
+  height: var(--h, 50%);
+  border-radius: 1.4cqw;
+  background: rgba(255, 114, 0, 0.24);
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  transition: transform 0.78s var(--ease-spring) var(--bd, 0.1s);
+}
+
+.cashback-bars__col.is-peak .cashback-bars__bar {
+  background: var(--kelvi-accent);
+}
+
+.app-screen.is-active .cashback-bars__bar {
+  transform: scaleY(1);
+}
+
+.cashback-bars__col span {
+  font-size: 2.2cqw;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.app-cats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  font-size: 2.7cqw;
+  font-weight: 600;
+}
+
+.app-offers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.8cqw;
+}
+
+.app-offers span {
+  display: grid;
+  gap: 0.6cqw;
+  padding: 2.8cqw;
+  border-radius: 3.6cqw;
+  background: var(--surface-soft);
+  font-size: 2.7cqw;
+}
+
+.app-offers i {
+  height: 11.5cqw;
+  border-radius: 2.8cqw;
+  background: linear-gradient(135deg, #FFD6B0 0%, #FF9A4A 100%);
+}
+
+.app-offers span + span i {
+  background: linear-gradient(135deg, #D9D9DE 0%, #8A8A8F 100%);
+}
+
+.app-offers small {
+  color: var(--semantic-positive);
+  font-weight: 700;
+}
+
+/* Phone Bottom Tab Bar */
+.app-tabbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 2.8cqw 4cqw 5.6cqw;
+  border-top: 1px solid #EEF1F7;
+  background: var(--surface-white);
+  text-align: center;
+  font-size: 2.6cqw;
+  color: var(--ink-muted);
+}
+
+.app-tabbar span::before {
+  content: "";
+  display: block;
+  width: 4.8cqw;
+  height: 4.8cqw;
+  margin: 0 auto 1cqw;
+  border-radius: 1.5cqw;
+  background: currentColor;
+  opacity: 0.36;
+}
+
+.app-tabbar .is-active {
+  color: var(--kelvi-accent);
+  font-weight: 700;
+}
+
+.app-tabbar .is-active::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   4. FLOATING GLASS NOTIFICATION PILLS (Super App Stage)
+   ========================================================================== */
+
+.floating-pills {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.float-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px 12px 12px;
+  border-radius: var(--radius-floating);
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-floating);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  white-space: nowrap;
+  opacity: var(--o, 0);
+  transform: translate3d(
+    calc(var(--fx) * clamp(150px, 15vw, 240px) - 50%),
+    calc(var(--fy, -108px) + (1 - var(--o, 0)) * 22px),
+    0
+  );
+  will-change: transform, opacity;
+}
+
+.float-pill[data-side="right"] {
+  --fy: 72px;
+}
+
+.float-pill i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--kelvi-accent-soft);
+  color: var(--kelvi-accent);
+  flex: none;
+}
+
+.float-pill i svg {
+  width: 19px;
+  height: 19px;
+}
+
+.float-pill small {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+.float-pill b {
+  font-size: 16.5px;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   5. KORA IA LIVE CHAT INTERFACE (Inside 3D Phone)
+   ========================================================================== */
+
+.kora-chat {
+  position: absolute;
+  inset: 13.5cqw 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.kora-chat__head {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  padding: 0 5.6cqw 3cqw;
+  border-bottom: 1px solid #EEF1F7;
+  font-size: 4.1cqw;
+}
+
+.kora-chat__back {
+  width: 4.8cqw;
+  height: 4.8cqw;
+  color: var(--kelvi-accent);
+}
+
+.kora-chat__avatar {
+  display: grid;
+  place-items: center;
+  width: 7.8cqw;
+  height: 7.8cqw;
+  border-radius: 50%;
+  background: var(--kora-gradient);
+  color: var(--ink-inverse);
+}
+
+.kora-chat__avatar svg {
+  width: 4.4cqw;
+  height: 4.4cqw;
+}
+
+.kora-chat__replay {
+  margin-left: auto;
+  padding: 1.4cqw 3cqw;
+  border-radius: 99px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-soft);
+  color: var(--ink-secondary);
+  font: 600 2.6cqw/1 var(--font-body);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.kora-chat__replay:hover {
+  background: var(--kelvi-accent-soft);
+  color: var(--kelvi-accent);
+}
+
+.kora-chat__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4cqw;
+  padding: 4.8cqw;
+  overflow: hidden;
+}
+
+.kora-chat__hello {
+  align-self: flex-start;
+  max-width: 84%;
+  padding: 3cqw 3.6cqw;
+  border-radius: 4cqw 4cqw 4cqw 1cqw;
+  background: var(--surface-soft);
+  font-size: 4.1cqw;
+  color: var(--ink-primary);
+}
+
+.kora-chat__user {
+  align-self: flex-end;
+  max-width: 84%;
+  min-height: 10.6cqw;
+  padding: 3cqw 3.6cqw;
+  border-radius: 4cqw 4cqw 1cqw 4cqw;
+  background: var(--kelvi-accent-soft);
+  font-size: 4.3cqw;
+  font-weight: 700;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.kora-chat__user.is-empty {
+  opacity: 0;
+}
+
+.kora-chat__typed {
+  background: var(--kora-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.kora-chat__cursor {
+  display: inline-block;
+  width: 0.6cqw;
+  height: 4.4cqw;
+  margin-left: 0.6cqw;
+  vertical-align: -0.6cqw;
+  border-radius: 1px;
+  background: var(--kelvi-accent);
+  animation: kora-blink 0.9s step-end infinite;
+}
+
+@keyframes kora-blink {
+  50% { opacity: 0; }
+}
+
+.kora-chat__steps {
+  display: grid;
+  gap: 2.8cqw;
+  font-size: 4cqw;
+}
+
+.kora-chat__steps li {
+  display: flex;
+  align-items: center;
+  gap: 2.4cqw;
+  opacity: 0;
+  transform: translateY(2.2cqw);
+  transition: opacity 0.4s var(--ease-kelvi), transform 0.48s var(--ease-kelvi);
+}
+
+.kora-chat__steps li.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Crisp SVG Status Ring (Pending / Running / Done) */
+.status-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--ring-size, 5.4cqw);
+  height: var(--ring-size, 5.4cqw);
+  flex: none;
+  color: var(--kelvi-accent);
+}
+
+.status-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.status-ring__track {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  opacity: 0.22;
+}
+
+.status-ring__arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 44 60;
+  transform-origin: 12px 12px;
+  opacity: 0;
+}
+
+.status-ring__check {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 18;
+  stroke-dashoffset: 18;
+  transition: stroke-dashoffset 0.34s var(--ease-kelvi);
+}
+
+.status-ring[data-state="running"] .status-ring__arc {
+  opacity: 1;
+  animation: ring-spin 1s linear infinite;
+}
+
+.status-ring[data-state="done"] .status-ring__track {
+  opacity: 1;
+  fill: rgba(255, 114, 0, 0.12);
+}
+
+.status-ring[data-state="done"] .status-ring__check {
+  stroke-dashoffset: 0;
+}
+
+.kora-card .status-ring {
+  --ring-size: 19px;
+  color: var(--kelvi-accent);
+}
+
+.kora-card .status-ring[data-state="done"] .status-ring__track {
+  fill: rgba(255, 114, 0, 0.16);
+}
+
+@keyframes ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.kora-chat__confirm {
+  padding: 4.2cqw;
+  border-radius: 3.8cqw;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-subtle);
+  font-size: 3.8cqw;
+  opacity: 0;
+  transform: translateY(3cqw);
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ease-kelvi), transform 0.52s var(--ease-kelvi);
+}
+
+.kora-chat__confirm.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.kora-chat__confirm.is-done {
+  opacity: 0;
+  transform: translateY(-2cqw) scale(0.94);
+  pointer-events: none;
+}
+
+.kora-chat__confirm b {
+  display: block;
+  font-size: 4.1cqw;
+  color: var(--ink-primary);
+}
+
+.kora-chat__confirm p {
+  margin: 1.8cqw 0 3cqw;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.kora-chat__btns {
+  display: flex;
+  gap: 2cqw;
+}
+
+.kora-chat__btn {
+  padding: 2cqw 4.2cqw;
+  border-radius: 99px;
+  border: 0;
+  font-weight: 700;
+  font-size: 3.5cqw;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-kelvi), box-shadow 0.3s ease;
+}
+
+.kora-chat__btn--yes {
+  background: var(--kelvi-accent);
+  color: var(--ink-inverse);
+}
+
+.kora-chat__btn--yes.is-pressed {
+  transform: scale(0.92);
+  box-shadow: 0 0 0 2.4cqw rgba(255, 114, 0, 0.28);
+}
+
+.kora-chat__btn--no {
+  background: var(--kelvi-accent-soft);
+  color: var(--kelvi-accent);
+}
+
+.kora-chat__done {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  margin-top: -33cqw;
+  padding: 4.2cqw;
+  border-radius: 3.8cqw;
+  background: var(--semantic-positive-soft);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  opacity: 0;
+  transform: translateY(4cqw);
+  transition: opacity 0.44s var(--ease-kelvi) 0.12s, transform 0.54s var(--ease-kelvi) 0.12s;
+}
+
+.kora-chat__done.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kora-chat__done i {
+  display: grid;
+  place-items: center;
+  width: 8.8cqw;
+  height: 8.8cqw;
+  border-radius: 50%;
+  background: var(--semantic-positive);
+  color: var(--ink-inverse);
+  flex: none;
+}
+
+.kora-chat__done i svg {
+  width: 5.2cqw;
+  height: 5.2cqw;
+}
+
+.kora-chat__done b {
+  display: block;
+  font-size: 4.3cqw;
+  color: var(--ink-primary);
+}
+
+.kora-chat__done small {
+  color: var(--ink-secondary);
+  font-size: 3.4cqw;
+}
+
+.kora-chat__input {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 4.8cqw 6.4cqw;
+  padding: 2.8cqw 4cqw;
+  border-radius: 99px;
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+  font-size: 3.1cqw;
+}
+
+.kora-chat__input svg {
+  width: 4.6cqw;
+  height: 4.6cqw;
+  color: var(--kelvi-accent);
+}

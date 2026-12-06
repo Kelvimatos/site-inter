@@ -1,0 +1,1003 @@
+/* ==========================================================================
+   INTER SUPER APP — Awwwards Site of the Year 2025 (Lando Norris) Inspired
+   Section 5 (#seven): Obsidian Topographic Carbon + Orange Block-Wipe Reveal
+     + Live Seven Console + 4-Column Staggered Opposing-Parallax Notched Grid
+   Section 6 (#baixar): Warm Cream 7-Card Spreading Fan-Deck + Radiant Orange
+     Horizon Glow + Sculpted Top-Notch Obsidian Finale Curtain & Rolling Links
+   * ZERO EYEBROWS across every section *
+   ========================================================================== */
+
+:root {
+  --soty-carbon: #0E0F0D;
+  --soty-carbon-card: #141513;
+  --soty-carbon-border: rgba(255, 255, 255, 0.14);
+  --soty-cream: #F6F4EE;
+  --soty-ink-dark: #151613;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+}
+
+/* ==========================================================================
+   SECTION 5: SEVEN IA — OBSIDIAN CARBON SHOWCASE (#seven)
+   ========================================================================== */
+
+.soty-seven {
+  position: relative;
+  width: 100%;
+  background: var(--soty-carbon);
+  color: #FFFFFF;
+  padding: clamp(96px, 11vw, 160px) var(--gutter) clamp(112px, 12vw, 176px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Subtle Drifting Topographic Contour Backdrop */
+.soty-topo {
+  position: absolute;
+  inset: -8% -6%;
+  width: 112%;
+  height: 116%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.14;
+  will-change: transform;
+}
+
+.soty-topo--light {
+  opacity: 0.12;
+  color: #151613;
+}
+
+.soty-topo--dark {
+  opacity: 0.13;
+  color: #F4EDE3;
+}
+
+.soty-seven__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+/* Top Split Editorial Header: Monumental Mixed Headline + Block-Wipe Manifesto */
+.soty-seven__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(32px, 5vw, 84px);
+  align-items: end;
+  margin-bottom: clamp(48px, 6vw, 84px);
+}
+
+.soty-seven__title {
+  margin: 0;
+  font-family: var(--font-compressed);
+  font-weight: 400;
+  font-size: clamp(54px, 7.2vw, 120px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.soty-seven__title .soty-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-size: 1.06em;
+  color: var(--kelvi-accent);
+}
+
+.soty-seven__title .reveal-line {
+  padding-top: 0.12em;
+  margin-top: -0.12em;
+}
+
+/* Scroll-Scrubbed Neon Orange Highlight Block-Wipe Reveal (Exact SOTY 2025 Signature) */
+.soty-manifesto {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 6px;
+}
+
+.soty-wipe-quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.55vw, 38px);
+  line-height: 1.24;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.soty-wipe-line {
+  position: relative;
+  display: inline-block;
+  margin-right: 0.14em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.soty-wipe-text {
+  display: inline-block;
+  opacity: var(--wt, 0);
+  transition: opacity 0.16s linear;
+}
+
+.soty-wipe-bar {
+  position: absolute;
+  inset: 4% 0;
+  background: var(--kelvi-accent);
+  transform-origin: var(--wo, left center);
+  transform: scaleX(var(--wb, 0));
+  pointer-events: none;
+  z-index: 2;
+}
+
+.soty-sig {
+  width: 148px;
+  height: 44px;
+  color: var(--kelvi-accent);
+  overflow: visible;
+}
+
+.soty-sig__path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.soty-sig.is-drawn .soty-sig__path,
+html.kelvi-static .soty-sig__path {
+  stroke-dashoffset: 0;
+}
+
+/* Interactive Live Seven Prompt Telemetry Console */
+.soty-console {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: center;
+  padding: 20px clamp(18px, 2.4vw, 28px);
+  margin-bottom: clamp(48px, 6vw, 76px);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.soty-console__prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.soty-prompt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.82);
+  font: 600 13px/1.1 var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, transform 0.28s var(--ease-kelvi);
+}
+
+.soty-prompt-btn:hover {
+  border-color: rgba(255, 114, 0, 0.55);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.soty-prompt-btn.is-active {
+  background: var(--kelvi-accent);
+  border-color: var(--kelvi-accent);
+  color: #0E0F0D;
+  font-weight: 700;
+}
+
+.soty-prompt-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.soty-console__readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  background: rgba(14, 15, 13, 0.72);
+  border: 1px solid rgba(255, 114, 0, 0.28);
+}
+
+.soty-console__info {
+  min-width: 0;
+}
+
+.soty-console__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--kelvi-accent);
+}
+
+.soty-console__pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--kelvi-accent);
+  box-shadow: 0 0 0 0 rgba(255, 114, 0, 0.7);
+  animation: soty-ping 1.8s infinite;
+}
+
+@keyframes soty-ping {
+  0% { box-shadow: 0 0 0 0 rgba(255, 114, 0, 0.75); }
+  70% { box-shadow: 0 0 0 9px rgba(255, 114, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 114, 0, 0); }
+}
+
+.soty-console__detail {
+  margin: 6px 0 0;
+  font: 500 13.5px/1.38 var(--font-body);
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.soty-console__metric {
+  flex-shrink: 0;
+  font-family: var(--font-compressed);
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+}
+
+/* 4-Column Staggered Opposing-Parallax Notched Card Gallery (Exact SOTY 2025 Grid) */
+.soty-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 26px);
+  align-items: start;
+  padding-bottom: 64px;
+}
+
+.soty-grid__col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 26px);
+  will-change: transform;
+}
+
+.soty-grid__col--even {
+  margin-top: clamp(46px, 5vw, 76px);
+}
+
+.soty-ncard {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  color: #FFFFFF;
+  transform-style: preserve-3d;
+  transition: transform 0.42s var(--ease-kelvi);
+}
+
+.soty-ncard:hover {
+  transform: translateY(-6px);
+}
+
+/* Precision Chamfered / Notched Border SVG (Matches Lando Norris Helmet Frame!) */
+.soty-ncard__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.soty-ncard__path-bg {
+  fill: var(--soty-carbon-card);
+  transition: fill 0.3s ease;
+}
+
+.soty-ncard:hover .soty-ncard__path-bg {
+  fill: #181916;
+}
+
+.soty-ncard__path-stroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.3;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.32s ease, stroke-width 0.32s ease;
+}
+
+.soty-ncard:hover .soty-ncard__path-stroke,
+.soty-ncard:focus-visible .soty-ncard__path-stroke {
+  stroke: var(--kelvi-accent);
+  stroke-width: 1.8;
+}
+
+/* Cursor-Tracking Radial Spotlight Inside Each Notched Card */
+.soty-ncard__glow {
+  position: absolute;
+  inset: 4px;
+  border-radius: 16px;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 114, 0, 0.2), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.35s ease;
+}
+
+.soty-ncard:hover .soty-ncard__glow {
+  opacity: 1;
+}
+
+/* Centerpiece Vector Art Inside Notched Card */
+.soty-ncard__art {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 82%;
+  padding: 14% 14% 6%;
+  display: grid;
+  place-items: center;
+  transition: transform 0.5s var(--ease-kelvi);
+}
+
+.soty-ncard:hover .soty-ncard__art {
+  transform: scale(1.06) translateY(-4px);
+}
+
+.soty-ncard__art svg {
+  width: 100%;
+  height: 100%;
+  max-width: 190px;
+  max-height: 190px;
+  overflow: visible;
+}
+
+/* Hover Micro-Description Overlay on Upper Edge */
+.soty-ncard__hover-desc {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 16px;
+  z-index: 4;
+  margin: 0;
+  font: 500 12px/1.35 var(--font-body);
+  color: rgba(255, 255, 255, 0.72);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.35s var(--ease-kelvi);
+  pointer-events: none;
+}
+
+.soty-ncard:hover .soty-ncard__hover-desc,
+.soty-ncard:focus-visible .soty-ncard__hover-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Iconic Bottom-Right Corner Label tucked cleanly into the Notched Cutout! */
+.soty-ncard__corner {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font: 700 13.5px/1 var(--font-body);
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+.soty-ncard__name {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.soty-ncard__tag {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--kelvi-accent);
+}
+
+/* ==========================================================================
+   SECTION 6A: SPREADING 7-CARD RADIAL FAN-DECK (#baixar top half)
+   ========================================================================== */
+
+.soty-finale-suite {
+  position: relative;
+  width: 100%;
+  background: var(--soty-cream);
+  color: var(--soty-ink-dark);
+  overflow-x: clip;
+}
+
+.soty-fan-sec {
+  position: relative;
+  padding: clamp(96px, 10vw, 148px) var(--gutter) clamp(82px, 8vw, 122px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.soty-fan__head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.soty-fan__title {
+  margin: 0;
+  font-family: var(--font-compressed);
+  font-weight: 400;
+  font-size: clamp(54px, 7.6vw, 122px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: var(--soty-ink-dark);
+}
+
+.soty-fan__title .soty-serif-italic {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  font-size: 1.06em;
+  color: var(--kelvi-accent);
+  margin-top: -0.04em;
+}
+
+.soty-fan__title .reveal-line {
+  padding-top: 0.14em;
+  margin-top: -0.14em;
+}
+
+.soty-fan__sub {
+  max-width: 480px;
+  margin: 18px auto 0;
+  font: 500 17px/1.5 var(--font-body);
+  color: #53534D;
+}
+
+/* Curved 7-Card Spreading Radial Fan Stage (Scrubbed by Scroll!) */
+.soty-fan__stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1460px;
+  height: clamp(320px, 31vw, 440px);
+  margin: clamp(40px, 4.5vw, 68px) auto 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.soty-fcard {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  width: clamp(190px, 16.5vw, 248px);
+  aspect-ratio: 0.72;
+  border-radius: 22px;
+  padding: 22px 20px;
+  border: 1px solid rgba(21, 22, 19, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  transform-origin: center 135%;
+  box-shadow: 0 28px 54px -26px rgba(14, 15, 13, 0.42);
+  will-change: transform;
+  transition: box-shadow 0.35s ease, filter 0.3s ease;
+}
+
+.soty-fcard:hover {
+  z-index: 20 !important;
+  box-shadow: 0 38px 66px -20px rgba(255, 114, 0, 0.38), 0 12px 26px -10px rgba(14, 15, 13, 0.35);
+}
+
+.soty-fcard--orange { background: linear-gradient(155deg, #FF8A2A 0%, #FF7200 58%, #D95700 100%); color: #FFFFFF; }
+.soty-fcard--petrol { background: linear-gradient(155deg, #1E547A 0%, #143954 100%); color: #FFFFFF; }
+.soty-fcard--amber { background: linear-gradient(155deg, #FFD84D 0%, #FFAE00 100%); color: #1A1512; }
+.soty-fcard--obsidian { background: linear-gradient(155deg, #252623 0%, #0E0F0D 100%); color: #FFFFFF; border-color: rgba(255, 114, 0, 0.45); }
+.soty-fcard--cream { background: linear-gradient(155deg, #FFFFFF 0%, #FFF1E3 100%); color: #1A1512; }
+.soty-fcard--charcoal { background: linear-gradient(155deg, #2D2621 0%, #181412 100%); color: #FFFFFF; }
+.soty-fcard--magenta { background: linear-gradient(155deg, #E8509A 0%, #FF7200 62%, #F5C02E 100%); color: #FFFFFF; }
+
+.soty-fcard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.soty-fcard__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.soty-fcard--amber .soty-fcard__badge,
+.soty-fcard--cream .soty-fcard__badge {
+  background: rgba(26, 21, 18, 0.08);
+}
+
+.soty-fcard__badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+.soty-fcard__logo {
+  width: 54px;
+  height: 15px;
+  opacity: 0.72;
+}
+
+.soty-fcard__mid {
+  margin: auto 0;
+}
+
+.soty-fcard__metric {
+  display: block;
+  font-family: var(--font-compressed);
+  font-size: clamp(26px, 2.35vw, 36px);
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+}
+
+.soty-fcard__name {
+  display: block;
+  margin-top: 8px;
+  font: 700 15px/1.15 var(--font-body);
+}
+
+.soty-fcard__sub {
+  margin: 0;
+  font: 500 12.5px/1.35 var(--font-body);
+  opacity: 0.78;
+}
+
+/* ==========================================================================
+   SECTION 6B: RADIANT HORIZON GLOW + SCULPTED TOP-NOTCH OBSIDIAN CURTAIN
+   (Exact Lando Norris SOTY 2025 Closing Architecture -> Banco Inter)
+   ========================================================================== */
+
+.soty-curtain-zone {
+  position: relative;
+  padding: clamp(72px, 8vw, 118px) clamp(12px, 2vw, 24px) clamp(14px, 2vw, 24px);
+  background:
+    radial-gradient(ellipse 92% 58% at 50% 42%, rgba(255, 114, 0, 0.68) 0%, rgba(255, 152, 56, 0.34) 42%, rgba(246, 244, 238, 0) 76%),
+    var(--soty-cream);
+  overflow: hidden;
+}
+
+.soty-curtain {
+  position: relative;
+  max-width: 1620px;
+  margin: 0 auto;
+  border-radius: clamp(24px, 2.8vw, 40px);
+  background: var(--soty-carbon);
+  color: #FFFFFF;
+  padding: clamp(68px, 7.5vw, 108px) clamp(24px, 4.5vw, 72px) clamp(32px, 3.5vw, 46px);
+  box-shadow: 0 -24px 80px -24px rgba(255, 114, 0, 0.45), 0 30px 80px -30px rgba(0, 0, 0, 0.65);
+  overflow: visible;
+}
+
+/* Sculpted Top-Center Arch Dome Notch (Seamless SVG Cap matching #0E0F0D) */
+.soty-curtain__notch {
+  position: absolute;
+  left: 50%;
+  top: -39px;
+  width: clamp(220px, 26vw, 390px);
+  height: 41px;
+  transform: translateX(-50%);
+  color: var(--soty-carbon);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.soty-curtain__notch svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.soty-curtain__bg-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.soty-curtain__top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.soty-curtain__sig {
+  width: 164px;
+  height: 46px;
+  margin-bottom: 10px;
+  color: var(--kelvi-accent);
+}
+
+.soty-curtain__title {
+  margin: 0;
+  font-family: var(--font-compressed);
+  font-weight: 400;
+  font-size: clamp(50px, 6.8vw, 114px);
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.soty-curtain__title .soty-serif-orange {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--kelvi-accent);
+  font-size: 1.08em;
+}
+
+/* Symmetrical 3-Column Finale Layout (Rolling Links | 3D Card & Store CTAs | Rolling Links) */
+.soty-curtain__grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(160px, 0.8fr) minmax(0, 1.5fr) minmax(160px, 0.8fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(32px, 4vw, 54px);
+}
+
+.soty-curtain__navcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* OFF+BRAND Dual-Layer Vertical Rolling Link Hover (White -> Inter Orange) */
+.soty-roll-link {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.42em;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-decoration: none;
+  font-family: var(--font-compressed);
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.42;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+}
+
+.soty-roll-link__copy {
+  display: block;
+  height: 1.42em;
+  line-height: 1.42;
+}
+
+.soty-roll-link__inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.soty-roll-link__copy--alt {
+  color: var(--kelvi-accent);
+}
+
+.soty-roll-link:hover .soty-roll-link__inner,
+.soty-roll-link:focus-visible .soty-roll-link__inner {
+  transform: translateY(-50%);
+}
+
+/* Centerpiece Interactive 3D Levitating Inter Card (KELVI) + Store Buttons */
+.soty-curtain__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.soty-curtain__card-stage {
+  position: relative;
+  width: min(350px, 78vw);
+  aspect-ratio: 1.586;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.soty-curtain__card-aura {
+  position: absolute;
+  inset: -26% -22%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 114, 0, 0.42) 0%, rgba(255, 114, 0, 0.14) 44%, transparent 72%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+.soty-curtain__card-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+.soty-curtain__stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.soty-store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font: 700 18px/1.08 var(--font-display);
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  transition: transform 0.34s var(--ease-kelvi), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.soty-store-btn small {
+  display: block;
+  text-align: left;
+  font: 500 11px/1.2 var(--font-body);
+  opacity: 0.72;
+}
+
+.soty-store-btn svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.soty-store-btn:hover {
+  transform: translateY(-3px);
+  background: var(--kelvi-accent);
+  border-color: var(--kelvi-accent);
+}
+
+/* Integrated Clean Bottom Bar */
+.soty-curtain__foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(44px, 5vw, 68px);
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font: 500 13.5px/1.2 var(--font-body);
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.soty-curtain__logo {
+  display: inline-flex;
+  color: var(--kelvi-accent);
+  text-decoration: none;
+}
+
+.soty-curtain__logo svg {
+  width: 102px;
+  height: 26px;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADAPTATIONS (Tablets <= 1100px & Smartphones <= 860px)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .soty-seven__header,
+  .soty-console {
+    grid-template-columns: 1fr;
+  }
+
+  .soty-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .soty-grid__col--even {
+    margin-top: 32px;
+  }
+
+  .soty-curtain__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .soty-curtain__navcol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 22px;
+  }
+}
+
+@media (max-width: 860px) {
+  .soty-seven {
+    padding: 98px 18px 86px;
+  }
+
+  .soty-seven__title {
+    font-size: clamp(44px, 12.2vw, 64px);
+  }
+
+  .soty-wipe-quote {
+    font-size: 23px;
+  }
+
+  .soty-console {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .soty-prompt-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .soty-console__readout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .soty-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+
+  .soty-grid__col--even {
+    margin-top: 22px;
+  }
+
+  .soty-ncard__corner {
+    font-size: 11px;
+    right: 4px;
+    bottom: 2px;
+    gap: 4px;
+  }
+
+  .soty-ncard__hover-desc {
+    display: none;
+  }
+
+  /* Mobile Fan Deck: Clean Swipeable Curved Carousel */
+  .soty-fan-sec {
+    padding: 96px 0 44px;
+  }
+
+  .soty-fan__head {
+    padding: 0 18px;
+  }
+
+  .soty-fan__title {
+    font-size: clamp(46px, 13.5vw, 68px);
+  }
+
+  .soty-fan__sub {
+    font-size: 15px;
+  }
+
+  .soty-fan__stage {
+    height: auto;
+    margin-top: 32px;
+    padding: 14px 22px 26px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .soty-fan__stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .soty-fcard {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    flex: 0 0 64vw;
+    max-width: 240px;
+    scroll-snap-align: center;
+    transform: none !important;
+  }
+
+  /* Mobile Notched Finale Curtain */
+  .soty-curtain-zone {
+    padding: 58px 10px 14px;
+  }
+
+  .soty-curtain {
+    padding: 58px 18px 28px;
+    border-radius: 22px;
+  }
+
+  .soty-curtain__notch {
+    top: -27px;
+    width: 186px;
+    height: 29px;
+  }
+
+  .soty-curtain__title {
+    font-size: clamp(40px, 12vw, 62px);
+  }
+
+  .soty-curtain__stores {
+    flex-direction: column;
+    width: 100%;
+    max-width: 276px;
+  }
+
+  .soty-store-btn {
+    justify-content: center;
+  }
+
+  .soty-curtain__foot {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+}
+
+/* Reduced Motion Fallback */
+html.kelvi-static .soty-wipe-text {
+  opacity: 1;
+}
+
+html.kelvi-static .soty-wipe-bar {
+  display: none;
+}

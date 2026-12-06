@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inter</title>
+  <meta name="description"
+    content="O Inter é um banco digital brasileiro com conta gratuita, cartão sem anuidade, investimentos, conta em dólar, compras com cashback e a Seven, sua assistente de IA, tudo num Super App.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FF7200">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Inter | Sua vida financeira num app só">
+  <meta property="og:description"
+    content="Conta digital gratuita, cartão sem anuidade, Global Account, cashback no Inter Shop e a Seven, a IA do Inter.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dbm-sections.css">
+  <link rel="stylesheet" href="css/soty-finale.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.classList.add(reduce ? 'kelvi-static' : 'kelvi-motion');
+      if (!reduce) {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+        root.classList.add('intro-locked');
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="top-strip" aria-hidden="true"></div>
+
+  <!-- Inter Vector Icon & Brand Sprite -->
+  <svg class="kelvi-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FF7200" stop-opacity="0.26" />
+        <stop offset="100%" stop-color="#FF7200" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="fxGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FF8A2A" stop-opacity="0.36" />
+        <stop offset="100%" stop-color="#FF8A2A" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="chipGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F6E6BA" />
+        <stop offset="45%" stop-color="#D8BC7A" />
+        <stop offset="100%" stop-color="#A88B4B" />
+      </linearGradient>
+      <linearGradient id="chipSilver" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F1F5F9" />
+        <stop offset="45%" stop-color="#CBD5E1" />
+        <stop offset="100%" stop-color="#94A3B8" />
+      </linearGradient>
+    </defs>
+
+    <!-- Inter Rising-Rays Emblem + Wordmark -->
+    <symbol id="kelvi-logo" viewBox="0 0 500 127">
+      <path fill="currentColor"
+        d="m0 120.83h53.298l0.2835-1.4758-52.56-10.898 1.0214-5.846 52.56 11.352 0.4541-2.0436-49.665-21.569 2.1568-5.9597 49.779 20.944 1.0215-1.4755-44.102-32.751 4.5406-7.1517 43.819 32.75 1.3053-1.7594-34.51-43.819 8.4574-6.8681 34.226 41.776 1.4759-1.3054-19.923-50.687 12.09-5.1084 18.788 49.665 1.4758-0.45402v-55.057h19.298v101.94h-105.29zm306.73-18.05h20.831v22.421h-17.312c-18.22 0-29.402-6.3004-29.402-29.402v-50.063h-12.374c-2.1571 0-3.2923-2.6111-1.8165-4.2004l35.816-40.64c1.5325-1.646 4.3138-0.56759 4.3138 1.7028v20.717h20.66v22.42h-20.66v57.044zm-74.242-81.11c-12.431 0-21.739 7.1518-26.28 18.39h-0.8517v-16.801h-24.691v101.94h25.94v-79.01h17.312c7.549 0 10.33 1.5893 10.33 9.649v69.361h25.94v-74.413c-0.055-20.49-9.8766-29.118-27.699-29.118zm-96.663 103.53h25.939v-101.94h-25.939zm339.37-83.892h-1.0754v-18.05h-25.772v101.94h27.473v-77.591h24.181v-25.939h-3.3507c-12.715 0-18.334 5.6192-21.456 19.639zm-38.878 30.31v7.7191h-77.762c1.4177 15.155 10.896 25.202 25.54 25.202 13.112 0 22.591-6.9816 24.52-15.609h27.643c-5.7885 21.512-25.54 37.973-52.56 37.973-31.502 0-52.899-22.42-52.899-51.822 0-29.402 20.661-53.411 53.581-53.411 31.104 0 51.938 21.399 51.938 49.949zm-76.97-11.068h50.178c-3.9179-10.217-12.203-17.539-25.032-17.539-11.238 0.0567-21.114 5.9597-25.146 17.539z" />
+    </symbol>
+
+    <symbol id="kelvi-logo-card" viewBox="0 0 500 127">
+      <path fill="currentColor"
+        d="m0 120.83h53.298l0.2835-1.4758-52.56-10.898 1.0214-5.846 52.56 11.352 0.4541-2.0436-49.665-21.569 2.1568-5.9597 49.779 20.944 1.0215-1.4755-44.102-32.751 4.5406-7.1517 43.819 32.75 1.3053-1.7594-34.51-43.819 8.4574-6.8681 34.226 41.776 1.4759-1.3054-19.923-50.687 12.09-5.1084 18.788 49.665 1.4758-0.45402v-55.057h19.298v101.94h-105.29zm306.73-18.05h20.831v22.421h-17.312c-18.22 0-29.402-6.3004-29.402-29.402v-50.063h-12.374c-2.1571 0-3.2923-2.6111-1.8165-4.2004l35.816-40.64c1.5325-1.646 4.3138-0.56759 4.3138 1.7028v20.717h20.66v22.42h-20.66v57.044zm-74.242-81.11c-12.431 0-21.739 7.1518-26.28 18.39h-0.8517v-16.801h-24.691v101.94h25.94v-79.01h17.312c7.549 0 10.33 1.5893 10.33 9.649v69.361h25.94v-74.413c-0.055-20.49-9.8766-29.118-27.699-29.118zm-96.663 103.53h25.939v-101.94h-25.939zm339.37-83.892h-1.0754v-18.05h-25.772v101.94h27.473v-77.591h24.181v-25.939h-3.3507c-12.715 0-18.334 5.6192-21.456 19.639zm-38.878 30.31v7.7191h-77.762c1.4177 15.155 10.896 25.202 25.54 25.202 13.112 0 22.591-6.9816 24.52-15.609h27.643c-5.7885 21.512-25.54 37.973-52.56 37.973-31.502 0-52.899-22.42-52.899-51.822 0-29.402 20.661-53.411 53.581-53.411 31.104 0 51.938 21.399 51.938 49.949zm-76.97-11.068h50.178c-3.9179-10.217-12.203-17.539-25.032-17.539-11.238 0.0567-21.114 5.9597-25.146 17.539z" />
+    </symbol>
+
+    <!-- Metallic EMV Chip -->
+    <symbol id="kelvi-chip-gold" viewBox="0 0 56 42">
+      <rect width="56" height="42" rx="7" fill="url(#chipGold)" />
+      <path
+        d="M0 14h16M0 28h16M40 14h16M40 28h16M16 0v42M40 0v42M16 14c4 0 6 3 6 7s-2 7-6 7M40 14c-4 0-6 3-6 7s2 7 6 7M22 21h12"
+        fill="none" stroke="rgba(45,35,15,0.45)" stroke-width="1.35" />
+    </symbol>
+
+    <symbol id="kelvi-chip-silver" viewBox="0 0 56 42">
+      <rect width="56" height="42" rx="7" fill="url(#chipSilver)" />
+      <path
+        d="M0 14h16M0 28h16M40 14h16M40 28h16M16 0v42M40 0v42M16 14c4 0 6 3 6 7s-2 7-6 7M40 14c-4 0-6 3-6 7s2 7 6 7M22 21h12"
+        fill="none" stroke="rgba(15,23,42,0.42)" stroke-width="1.35" />
+    </symbol>
+
+    <!-- Dual Overlapping Card Network Circles -->
+    <symbol id="kelvi-network" viewBox="0 0 64 40">
+      <circle cx="23" cy="20" r="14.5" fill="#EB001B" />
+      <circle cx="41" cy="20" r="14.5" fill="#F79E1B" />
+      <path d="M32 8.7a14.5 14.5 0 0 1 0 22.6 14.5 14.5 0 0 1 0-22.6Z" fill="#FF5F00" />
+    </symbol>
+
+    <!-- Contactless NFC Waves -->
+    <symbol id="ic-nfc" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M8.5 9.2a4.8 4.8 0 0 1 0 5.6" />
+        <path d="M12 6.8a8.4 8.4 0 0 1 0 10.4" />
+        <path d="M15.6 4.4a12 12 0 0 1 0 15.2" />
+      </g>
+    </symbol>
+
+    <!-- UI Icons -->
+    <symbol id="ic-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-back" viewBox="0 0 24 24">
+      <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-help" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.1" />
+      </g>
+    </symbol>
+    <symbol id="ic-search" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="m16 16 4 4" />
+      </g>
+    </symbol>
+    <symbol id="ic-pay" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 7v10M7.5 7v10M11 7v10M14 7v10M17.5 7v10M20 7v10" />
+      </g>
+    </symbol>
+    <symbol id="ic-receive" viewBox="0 0 24 24">
+      <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-transfer" viewBox="0 0 24 24">
+      <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-key" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="8" cy="15" r="4" />
+        <path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2" />
+      </g>
+    </symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v5.5c0 4.4 3 8.1 7 9.5 4-1.4 7-5.1 7-9.5V6l-7-3Z" fill="none" stroke="currentColor"
+        stroke-width="1.8" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-globe" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z" />
+      </g>
+    </symbol>
+    <symbol id="ic-bag" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M5 8h14l-1 12H6L5 8Z" />
+        <path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round" />
+      </g>
+    </symbol>
+    <symbol id="ic-plane" viewBox="0 0 24 24">
+      <path
+        d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5V17l7.5-2.2V19L8 20.5V22l4-1 4 1v-1.5L13.5 19v-4.2L21 17v-1.5Z"
+        fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-screen" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="12" rx="2" />
+        <path d="M9 20h6M12 17v3" stroke-linecap="round" />
+      </g>
+    </symbol>
+    <symbol id="ic-fashion" viewBox="0 0 24 24">
+      <path d="M8.5 4 4 6.5l2 4 2-1V20h8V9.5l2 1 2-4L15.5 4a3.5 3.5 0 0 1-7 0Z" fill="none" stroke="currentColor"
+        stroke-width="1.7" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-cart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 4h2.5l2.2 11h10.6L20.5 8H6.6" />
+        <circle cx="9" cy="19" r="1.4" />
+        <circle cx="17" cy="19" r="1.4" />
+      </g>
+    </symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24">
+      <path d="m6 12.5 4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-chat" viewBox="0 0 24 24">
+      <path
+        d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5v-7ZM8.5 10h.01M12 10h.01M15.5 10h.01"
+        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="ic-card" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+        <path d="M3 10h18M7 15h4" />
+      </g>
+    </symbol>
+    <symbol id="ic-chart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 20V14M9.3 20V10.5M14.6 20V12.5M20 20V7" />
+        <path d="m4 10 5.3-4.5 5.3 2.5L20 3.5M16.5 3.5H20V7" />
+      </g>
+    </symbol>
+    <symbol id="ic-statement" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 3h9l4 4v14H6V3Z" />
+        <path d="M14.5 3v4.5H19M9 12h7M9 16h5" />
+      </g>
+    </symbol>
+    <symbol id="ic-spark" viewBox="0 0 24 24">
+      <path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10C7.4 11.4 11.4 7.4 12 2Z"
+        fill="currentColor" />
+    </symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="9" y="3" width="6" height="11" rx="3" />
+        <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
+      </g>
+    </symbol>
+    <symbol id="ic-flip" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M3 12a9 9 0 0 0 15.5 6.3L21 16" />
+        <path d="M21 21v-5h-5" />
+      </g>
+    </symbol>
+    <symbol id="ic-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="ic-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </symbol>
+    <symbol id="ic-apple" viewBox="0 0 384 512">
+      <path fill="currentColor"
+        d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+    </symbol>
+    <symbol id="ic-play" viewBox="0 0 24 24">
+      <path fill="#4285F4" d="M3.6 1.9 13.6 12 3.6 22.1c-.4-.2-.6-.7-.6-1.3V3.2c0-.6.2-1.1.6-1.3Z" />
+      <path fill="#34A853" d="M3.6 1.9c.3-.2.8-.2 1.3.1L16.9 8.8 13.6 12 3.6 1.9Z" />
+      <path fill="#EA4335" d="M3.6 22.1 13.6 12l3.3 3.2L4.9 22c-.5.3-1 .3-1.3.1Z" />
+      <path fill="#FBBC04" d="m16.9 8.8 3.6 2.1c.9.5.9 1.7 0 2.2l-3.6 2.1-3.3-3.2 3.3-3.2Z" />
+    </symbol>
+  </svg>
+
+  <!-- Editorial Full-Width Bar on Hero -> Morphs into Floating Capsule on Scroll -->
+  <header class="header is-hero-mode" data-header>
+    <div class="header__capsule">
+      <div class="header__left">
+        <a class="header__ed-link" href="#cartoes" data-nav="cartoes">Cartões</a>
+        <a class="header__ed-link" href="#app" data-nav="app">Super App</a>
+      </div>
+
+      <a class="header__logo" href="#topo" aria-label="Inter, voltar ao topo">
+        <svg>
+          <use href="#kelvi-logo" />
+        </svg>
+      </a>
+
+      <nav class="header__nav" aria-label="Seções">
+        <a href="#cartoes" data-nav="cartoes">Cartões</a>
+        <a href="#app" data-nav="app">App</a>
+        <a href="#seven" data-nav="seven">Seven</a>
+      </nav>
+
+      <div class="header__right">
+        <a class="header__ed-link" href="#seven" data-nav="seven">Seven IA</a>
+        <button class="header__ed-cta" type="button" data-open-modal="cards">Abrir conta</button>
+      </div>
+
+      <div class="header__actions">
+        <button class="header__burger" type="button" aria-label="Abrir menu" aria-expanded="false"
+          aria-controls="mobile-nav-sheet" data-burger>
+          <svg>
+            <use href="#ic-menu" />
+          </svg>
+        </button>
+        <button class="nav-cta" type="button" data-open-modal="cards">
+          <span class="nav-cta__text">Abrir conta</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-sheet" id="mobile-nav-sheet" aria-label="Menu mobile" hidden>
+      <a href="#cartoes" data-nav="cartoes">Cartões <svg>
+          <use href="#ic-arrow" />
+        </svg></a>
+      <a href="#app" data-nav="app">Super App <svg>
+          <use href="#ic-arrow" />
+        </svg></a>
+      <a href="#seven" data-nav="seven">Seven IA <svg>
+          <use href="#ic-arrow" />
+        </svg></a>
+    </nav>
+  </header>
+
+  <!-- Global Fixed 3D Card Flight Stage (Intro Descent -> Hero -> Cards) -->
+  <div class="card-flight-stage" id="card-flight-stage" aria-hidden="true"></div>
+
+  <main id="conteudo">
+    <!-- SECTION 1: MONUMENTAL EDITORIAL HERO (Daddy Yankee Composition adapted for Inter — ZERO EYEBROW) -->
+    <section class="hero" id="topo" data-theme="hero-orange">
+      <!-- Subtle Giant Architectural Emblem Watermark -->
+      <div class="hero__watermark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="currentColor">
+          <path
+            d="M8 112h52l.3-1.5-51-10.6 1-5.7 51 11 .4-2-48.2-21 2.1-5.8 48.3 20.4 1-1.4-42.8-31.9 4.4-7 42.5 31.9 1.3-1.7-33.5-42.6 8.2-6.7 33.2 40.6 1.4-1.3-19.3-49.3 11.7-5 18.2 48.3 1.4-.4V12h18.8v100H8Z" />
+        </svg>
+      </div>
+
+      <!-- Monumental Compressed Display Typography behind the descending 3D Card -->
+      <div class="hero__monument">
+        <h1 class="hero__mega-title" aria-label="Super App Inter">
+          <span class="hero__mega-word">
+            <span class="hero__mega-char" style="--ci:0">S</span><span class="hero__mega-char"
+              style="--ci:1">U</span><span class="hero__mega-char" style="--ci:2">P</span><span class="hero__mega-char"
+              style="--ci:3">E</span><span class="hero__mega-char" style="--ci:4">R</span>
+          </span>
+          <span class="hero__mega-gap" aria-hidden="true"></span>
+          <span class="hero__mega-word">
+            <span class="hero__mega-char" style="--ci:5">A</span><span class="hero__mega-char"
+              style="--ci:6">P</span><span class="hero__mega-char" style="--ci:7">P</span>
+          </span>
+        </h1>
+      </div>
+
+      <!-- Sculpted Luminous Atmospheric Mist & Centered 3D Card Stage overlapping title bottom -->
+      <div class="hero__centerpiece" data-hero-stage>
+        <div class="hero__cloud-layer" aria-hidden="true">
+          <span class="hero__cloud hero__cloud--a"></span>
+          <span class="hero__cloud hero__cloud--b"></span>
+          <span class="hero__cloud hero__cloud--c"></span>
+        </div>
+        <div class="hero__card-shadow" aria-hidden="true"></div>
+        <button class="hero__card-hitbox" type="button" data-flip-hero
+          aria-label="Girar cartão Inter de KELVI para visualizar frente e verso">
+          <span class="hero__card-hint">Clique para girar o cartão</span>
+        </button>
+      </div>
+
+      <!-- Bottom Editorial Dash-CTA (Intro Progress "— 00% —" morphs into "— ABRIR CONTA —") -->
+      <div class="hero__bottom">
+        <div class="hero__intro-meter" id="hero-intro-meter" aria-live="polite">
+          <span class="hero__dash"></span>
+          <span class="hero__meter-val" id="hero-meter-val">0%</span>
+          <span class="hero__dash"></span>
+        </div>
+
+        <div class="hero__cta-block" id="hero-cta-block">
+          <button class="hero__dash-cta" type="button" data-open-modal="cards">
+            <span class="hero__dash-cta-line" aria-hidden="true"></span>
+            <span class="hero__dash-cta-text">ABRIR CONTA</span>
+            <span class="hero__dash-cta-line" aria-hidden="true"></span>
+          </button>
+
+          <p class="hero__editorial-sub">
+            Conta digital gratuita, cartão sem anuidade, investimentos, Global Account e Seven num app só.
+          </p>
+
+          <a class="hero__scroll-cue" href="#cartoes">
+            <span>Explorar o Super App</span>
+            <svg aria-hidden="true">
+              <use href="#ic-arrow" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HIGH-CONTRAST OBSIDIAN MARQUEE BAND -->
+    <section class="marquee" aria-label="Produtos do Inter" data-theme="dark">
+      <div class="marquee__rows">
+        <div class="marquee__row" data-marquee-row data-speed="58">
+          <div class="marquee__track" data-marquee-track></div>
+        </div>
+        <div class="marquee__row marquee__row--outline" data-marquee-row data-speed="-46">
+          <div class="marquee__track" data-marquee-track></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FOUR CARDS CASCADE (Direct H2 — ZERO EYEBROW) -->
+    <section class="cards" id="cartoes" data-theme="light">
+      <div class="cards__track" data-cards-track>
+        <div class="cards__sticky" data-cards-sticky>
+          <div class="cards__content">
+            <h2 class="section-title reveal-target">
+              <span class="reveal-line"><span>Quatro cartões.</span></span>
+              <span class="reveal-line"><span><em>Nenhuma anuidade.</em></span></span>
+            </h2>
+            <p class="cards__sub reveal-target reveal-up" style="--delay: 0.16s">
+              Cada compra no crédito vira ponto no Loop, e os pontos voltam como dinheiro na sua conta ou desconto na
+              fatura.
+            </p>
+            <div class="cards__actions reveal-target reveal-up" style="--delay: 0.26s">
+              <button class="btn-primary" type="button" data-open-modal="cards">
+                <span class="btn-primary__label" data-label="Escolher meu cartão"><span>Escolher meu
+                    cartão</span></span>
+                <svg class="btn-primary__arrow" aria-hidden="true">
+                  <use href="#ic-arrow" />
+                </svg>
+              </button>
+              <button class="cards__flip-tip" type="button" data-flip-all>
+                <svg aria-hidden="true">
+                  <use href="#ic-flip" />
+                </svg>
+                <span>Ver verso</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cascade">
+            <div class="cascade__stage" id="cascade-stage"></div>
+            <ul class="cascade__legend" id="cascade-legend" aria-label="Categorias de cartões Inter"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SUPER APP — DONTBOARDME-INSPIRED INTER SUITE (ZERO EYEBROW) -->
+    <div class="dbm-suite" id="app"></div>
+
+    <!-- SECTION 5: SEVEN IA — AWWWARDS SOTY 2025 INSPIRED OBSIDIAN SHOWCASE (ZERO EYEBROW) -->
+    <section class="soty-seven" id="seven" data-theme="dark"></section>
+
+    <!-- SECTION 6: SPREADING 7-CARD FAN + NOTCHED OBSIDIAN FINALE CURTAIN (ZERO EYEBROW) -->
+    <div class="soty-finale-suite" id="baixar"></div>
+  </main>
+
+  <!-- Interactive Card Showcase & App Download Modal -->
+  <div class="kelvi-modal" id="kelvi-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="kelvi-modal__backdrop" data-close-modal></div>
+    <div class="kelvi-modal__dialog" id="modal-dialog"></div>
+  </div>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/dbm-sections.js"></script>
+  <script defer src="js/soty-finale.js"></script>
+  <script defer src="js/scroll-engine.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+
+</html>

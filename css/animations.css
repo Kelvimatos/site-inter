@@ -1,0 +1,168 @@
+/* ==========================================================================
+   INTER SUPER APP — Refreshed Custom Motion & Scroll-Locked Card Intro
+   ========================================================================== */
+
+/* Hard Scroll Lock while Intro Card Descends into Hero */
+html.intro-locked,
+html.intro-locked body {
+  overflow: hidden !important;
+  height: 100svh;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+/* Header stays gently veiled until card descent completes */
+html.kelvi-motion body:not(.intro-done) .header {
+  opacity: 0;
+  transform: translateY(-18px);
+  pointer-events: none;
+}
+
+html.kelvi-motion body.intro-done .header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kinetic Skew-Glide Masked Line Reveal (Signature Motion Refresh) */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+
+.reveal-line > span {
+  display: block;
+  transform-origin: left bottom;
+  transform: translate3d(0, 116%, 0) skewY(2.6deg);
+  opacity: 0;
+}
+
+html.kelvi-motion .reveal-line > span {
+  transition:
+    transform 1.04s var(--ease-kelvi) calc(var(--line-i, 0) * 0.125s + var(--reveal-delay, 0s)),
+    opacity 0.64s ease calc(var(--line-i, 0) * 0.125s + var(--reveal-delay, 0s));
+}
+
+.reveal-line:nth-child(2) { --line-i: 1; }
+.reveal-line:nth-child(3) { --line-i: 2; }
+
+body.is-ready .hero__title .reveal-line > span,
+.is-revealed .reveal-line > span,
+html.kelvi-static .reveal-line > span {
+  transform: translate3d(0, 0, 0) skewY(0deg);
+  opacity: 1;
+}
+
+.hero__title {
+  --reveal-delay: 0.06s;
+}
+
+/* Subtle Diagonal Glide-Up Fade */
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(-10px, 24px, 0);
+  filter: blur(5px);
+}
+
+html.kelvi-motion .reveal-up {
+  transition:
+    opacity 0.86s var(--ease-kelvi) var(--delay, 0s),
+    transform 0.94s var(--ease-kelvi) var(--delay, 0s),
+    filter 0.82s var(--ease-kelvi) var(--delay, 0s);
+}
+
+body.is-ready .hero .reveal-up,
+.is-revealed .reveal-up,
+.reveal-up.is-revealed,
+html.kelvi-static .reveal-up {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: none;
+}
+
+/* Chapter Counter Elastic Tick */
+@keyframes counter-tick {
+  0% {
+    opacity: 0;
+    transform: translateY(55%) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chapter__counter b.is-ticking {
+  animation: counter-tick 0.54s var(--ease-spring);
+}
+
+/* Individual Cascade Card Spring Hover Elevation & Dynamic Flip Bounce */
+.cascade__slot .kcard-wrap {
+  transition: transform 0.82s var(--ease-spring);
+}
+
+.cascade__slot:hover .kcard-wrap:not(.is-flipped) {
+  transform: translate3d(0, -14px, 26px) rotateX(-5deg) rotateY(4deg);
+}
+
+.cascade__slot:hover .kcard-wrap.is-flipped {
+  transform: translate3d(0, -14px, 26px) rotateY(180deg);
+}
+
+.cascade__slot .kcard-wrap:hover .kcard__clip {
+  box-shadow:
+    0 38px 66px -22px rgba(22, 22, 22, 0.56),
+    0 12px 24px -10px rgba(255, 114, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
+}
+
+/* Buoyant Floating Glass Pills (Super App) */
+@keyframes pill-buoy {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -7px; }
+}
+
+.float-pill {
+  animation: pill-buoy 4.8s ease-in-out infinite;
+}
+
+.float-pill[data-side="right"] {
+  animation-delay: -2.2s;
+  animation-duration: 5.4s;
+}
+
+/* Static / Reduced Motion Fallback */
+html.kelvi-static .cards__track,
+html.kelvi-static .superapp__track,
+html.kelvi-static .kora__track,
+html.kelvi-static .cta-final__track {
+  height: auto;
+}
+
+html.kelvi-static .cards__sticky,
+html.kelvi-static .superapp__sticky,
+html.kelvi-static .kora__sticky,
+html.kelvi-static .cta-final__sticky {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+html.kelvi-static .cascade__item,
+html.kelvi-static .float-pill {
+  --o: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
